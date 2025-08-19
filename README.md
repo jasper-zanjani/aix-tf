@@ -2,7 +2,7 @@
 
 This is a simple Terraform configuration that will deploy the cheapest possible AIX deployment on IBM Cloud.
 If you're not familiar with [AIX](https://en.wikipedia.org/wiki/IBM_AIX "IBM AIX on Wikipedia"), it is [IBM's flavor of Unix](https://www.ibm.com/products/aix "IBM product page") and one of the last surviving Unixes still maintained by a commercial entity.
-It is available exclusively on IBM servers based on the [Power architecture](https://en.wikipedia.org/wiki/Power_ISA) and among sysadmin circles it revered for its arcane and unique commands mastered only by an enigmatic cohort of AIX specialists.
+It is available exclusively on IBM servers based on the [Power architecture](https://en.wikipedia.org/wiki/Power_ISA) and among sysadmin circles it is revered for its arcane and unique commands mastered only by an enigmatic cohort of AIX specialists.
 
 It is most certainly _not_ Linux.
 
@@ -28,6 +28,7 @@ git clone https://github.com/jasper-zanjani/aix-tf
 
 You will have to provide several variable values manually before running this config.
 There are actually [various ways](https://developer.hashicorp.com/terraform/language/values/variables "Terraform docs: Input Variables") of doing this in Terraform but I recommend using the **terraform.tfvars** file I provided replacing the placeholders with your information.
+If you forget to provide these the configuration will error, but by deleting the lines entirely you will be prompted for the values and you can provide them interactively (not recommended).
 
 -   `ibmcloud_api_key` is the API key you remembered to create through the IBM Cloud console above
 -   `region` is the [IBM region](https://www.ibm.com/docs/en/power-virtual-server?topic=locations-cloud-regions "IBM Power Virtual Server docs: IBM Cloud regions"): i.e. "us-east" etc.
@@ -53,7 +54,7 @@ ssh root@$AIX_IP
 
 That's it!
 
-**Don't forget to tear down your infrastructure once your done so you don't get a surprise bill from IBM!**
+**Don't forget to tear down your infrastructure once you're done so you don't get a surprise bill from IBM!**
 
 ```sh
 make down
