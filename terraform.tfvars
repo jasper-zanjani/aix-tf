@@ -1,0 +1,5 @@
+ibmcloud_api_key = "<your-subscription-id-here>"
+region = "<your-region>"
+ssh_pubkey = "<your-ssh-pubkey>"
+stock_image_id="cc8eeba1-dc4e-4b2d-bd2e-da26643c702b"
+zone = "<your-zone>"
